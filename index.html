@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth Ultra Smooth</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif;}
+body {background:#020202; color:white; overflow-x:hidden; scroll-behavior:smooth;}
+
+/* NAVBAR */
+nav {
+  position:fixed; top:0; left:0; width:100%; padding:20px 50px;
+  display:flex; justify-content:space-between; align-items:center;
+  z-index:2000; transition:0.4s; font-weight:600;
+}
+nav.scrolled {background: rgba(0,0,0,0.5); backdrop-filter: blur(15px); padding:12px 50px;}
+nav a {color:#ccffff; margin-left:25px; text-decoration:none; opacity:0.8; transition:0.3s;}
+nav a:hover{opacity:1;}
+
+/* INTRO SMOOTH */
+#intro {
+  position: fixed; top:0; left:0; width:100vw; height:100vh;
+  background:#020202; display:flex; justify-content:center; align-items:center;
+  z-index:9999; overflow:hidden;
+}
+#intro h1 {
+  font-size:6rem; color:#00fff5; text-shadow:0 0 30px #00fff566;
+  opacity:0; transform:scale(0.8); animation:introAnim 3s ease forwards;
+}
+@keyframes introAnim {
+  0% {opacity:0; transform:scale(0.8);}
+  30% {opacity:1; transform:scale(1.05);}
+  80% {opacity:1; transform:scale(1);}
+  100% {opacity:0; transform:scale(0.8);}
+}
+
+/* HERO LIQUID GLASS */
+.hero {
+  height:100vh;
+  background: linear-gradient(#000a,#000d), url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg') center/cover no-repeat;
+  display:flex; justify-content:center; align-items:center;
+  flex-direction:column; text-align:center;
+  opacity:0;
+  animation: fadeInHero 2s ease 3s forwards; /* parte dopo intro */
+}
+@keyframes fadeInHero{from{opacity:0;}to{opacity:1;}}
+.hero h1 {font-size:5rem; text-shadow:0 0 30px #00fff566;}
+.hero p {font-size:1.4rem; opacity:0.8;}
+
+/* GLASS PANEL */
+.glass {
+  margin:100px auto; padding:50px; max-width:900px;
+  background:linear-gradient(135deg, rgba(0,255,255,0.12), rgba(0,120,255,0.08));
+  border:1px solid rgba(255,255,255,0.18); border-radius:25px; box-shadow:0 8px 40px rgba(0,255,255,0.1);
+  backdrop-filter: blur(25px); -webkit-backdrop-filter:blur(25px);
+  animation: glassFloat 10s infinite ease-in-out;
+}
+@keyframes glassFloat {0%{transform:translateY(0);}50%{transform:translateY(-12px);}100%{transform:translateY(0);}
+}
+.glass h2 {font-size:2.8rem; background:linear-gradient(90deg,#7dfbff,#00ffd5); -webkit-background-clip:text; color:transparent;}
+.glass p {margin-top:20px; font-size:1.3rem; opacity:0.9; line-height:1.8;}
+
+/* PARALLAX */
+.parallax {height:55vh; margin:80px 10%; border-radius:25px; background-size:cover; background-position:center; transition:0.5s;}
+.parallax:hover{transform:scale(1.03);}
+.par1 {background: linear-gradient(120deg, rgba(0,255,255,0.1), rgba(0,120,255,0.05));}
+.par2 {background: linear-gradient(60deg, rgba(255,100,100,0.1), rgba(255,0,0,0.05));}
+.par3 {background: linear-gradient(90deg, rgba(0,255,100,0.1), rgba(0,200,50,0.05));}
+
+/* TEMPERATURE GRAPH */
+.temp-box {margin:100px auto; max-width:700px; text-align:center;}
+.temp-number {font-size:4rem; font-weight:700; transition:0.5s;}
+.temp-bar {width:100%; height:15px; background:#004d7a; border-radius:15px; overflow:hidden; margin-top:20px;}
+.temp-fill {height:100%; width:0%; background:linear-gradient(90deg, #00eaff,#ffb300,#ff0000); transition:width 3s ease-in-out;}
+
+/* TIMELINE */
+.timeline-section {padding:120px 10%;}
+.timeline-section .title{font-size:2.6rem;color:#7dfbff;text-align:center;}
+.timeline {position:relative; margin-top:40px;}
+.timeline::before{content:""; position:absolute; left:20px; top:0; width:4px; height:100%; background:linear-gradient(#00ffe0,#0077ff); border-radius:10px;}
+.t-item{position:relative;margin-left:60px;margin-bottom:60px;opacity:0;transform:translateY(40px);transition:0.8s ease;}
+.t-item.revealed{opacity:1; transform:translateY(0);}
+.t-dot{position:absolute; left:-46px; top:5px; width:20px; height:20px; background:#00ffe0; border-radius:50%; box-shadow:0 0 20px #00ffe0aa;}
+.t-content{padding:20px 30px; border-left:3px solid #00ffe0; background: rgba(255,255,255,0.05); border-radius:12px; backdrop-filter:blur(8px);}
+
+/* SOLUTIONS */
+.solutions {padding:120px 10%;}
+.solutions .title{font-size:2.6rem;color:#7dfbff;text-align:center;}
+.sol-grid {margin-top:50px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px;}
+.sol-card {padding:35px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:18px; backdrop-filter:blur(10px); transition:0.5s; transform-style:preserve-3d; cursor:pointer;}
+.sol-card:hover{transform:translateY(-10px) rotateX(8deg) rotateY(-8deg); box-shadow:0 20px 40px rgba(0,255,255,0.2);}
+
+/* FOOTER */
+footer {margin-top:120px; padding:50px; text-align:center; background:#000; color:#8cd2d9;}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="navBar">
+  <div>EARTH</div>
+  <div>
+    <a href="#glass1">Cambiamento</a>
+    <a href="#glass2">Dati</a>
+    <a href="#timeline">Timeline</a>
+  </div>
+</nav>
+
+<!-- INTRO -->
+<div id="intro"><h1>EARTH</h1></div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Earth • Ultra Smooth</h1>
+  <p>Fluidità totale e animazioni cinematiche.</p>
+</div>
+
+<!-- GLASS PANELS -->
+<div class="glass" id="glass1">
+  <h2>Cambiamenti</h2>
+  <p>Il clima muta lentamente ma inesorabilmente. Questo pannello simula il vetro liquido che scivola sopra le informazioni della Terra.</p>
+</div>
+
+<div class="parallax par1"></div>
+
+<div class="glass" id="glass2">
+  <h2>Dati Globali</h2>
+  <p>Grafico animato della temperatura globale e degli hotspot.</p>
+</div>
+
+<div class="parallax par2"></div>
+
+<!-- TEMPERATURE GRAPH -->
+<div class="temp-box">
+  <div class="temp-number" id="tempNum">0.00°C</div>
+  <div class="temp-bar"><div class="temp-fill" id="tempFill"></div></div>
+</div>
+
+<div class="parallax par3"></div>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <h2 class="title">Come è cambiato il clima</h2>
+  <div class="timeline">
+    <div class="t-item"><div class="t-dot"></div><div class="t-content"><h3>1900</h3><p>Inizio delle misurazioni.</p></div></div>
+    <div class="t-item"><div class="t-dot"></div><div class="t-content"><h3>1950</h3><p>Crescono le emissioni globali.</p></div></div>
+    <div class="t-item"><div class="t-dot"></div><div class="t-content"><h3>2000</h3><p>Temperature in aumento.</p></div></div>
+    <div class="t-item"><div class="t-dot"></div><div class="t-content"><h3>2025</h3><p>Situazione critica.</p></div></div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions">
+  <h2 class="title">Soluzioni Possibili</h2>
+  <div class="sol-grid">
+    <div class="sol-card"><h3>Energia Pulita</h3><p>Solare, vento, onde: il futuro non brucia più carbone.</p></div>
+    <div class="sol-card"><h3>Mobilità Sostenibile</h3><p>Meno motori, più gambe, più bici, più aria.</p></div>
+    <div class="sol-card"><h3>Foreste Vive</h3><p>Ogni albero protegge il futuro.</p></div>
+    <div class="sol-card"><h3>Consumo Consapevole</h3><p>Meno sprechi significa meno calore intrappolato.</p></div>
+  </div>
+</section>
+
+<footer>Earth Ultra Smooth • 2025</footer>
+
+<script>
+// INTRO
+window.addEventListener("load", () => {
+  setTimeout(() => document.getElementById("intro").style.display="none",3000);
+});
+
+// Navbar scroll
+const nav=document.getElementById("navBar");
+window.addEventListener("scroll",()=>{window.scrollY>50?nav.classList.add("scrolled"):nav.classList.remove("scrolled");});
+
+// Animated Temperature Number
+let temp=0; const targetTemp=1.5; const tempNum=document.getElementById("tempNum"); const tempFill=document.getElementById("tempFill");
+let started=false;
+window.addEventListener("scroll",()=>{
+  const rect=tempNum.getBoundingClientRect();
+  if(rect.top<window.innerHeight*0.8) startTemp();
+});
+function startTemp(){
+  if(started) return; started=true; tempFill.style.width="100%";
+  let i=0; const interval=setInterval(()=>{
+    i+=0.03; temp=Math.min(i,targetTemp); tempNum.textContent=temp.toFixed(2)+"°C";
+    if(temp<0.7) tempNum.style.color="#00eaff";
+    else if(temp<1.2) tempNum.style.color="#ffb300";
+    else tempNum.style.color="#ff3b3b";
+    if(i>=targetTemp) clearInterval(interval);
+  },60);
+}
+
+// Timeline reveal
+const tItems=document.querySelectorAll('.t-item');
+window.addEventListener('scroll',()=>{const trigger=window.innerHeight*0.85;tItems.forEach(el=>{if(el.getBoundingClientRect().top<trigger) el.classList.add('revealed');});});
+</script>
+
+</body>
+</html>
